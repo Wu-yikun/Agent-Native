@@ -1,0 +1,66 @@
+# ==========================================
+# Private & Copyrighted Reference Materials
+# ==========================================
+ATA/
+PDF/
+*.pdf
+*.PDF
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Python & uv Virtual Environments / Caches
+# ==========================================
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ==========================================
+# LLM Weights, Checkpoints & Datasets
+# ==========================================
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.gguf
+*.onnx
+
+# ==========================================
+# Local Vector DBs, Agent State & Caches
+# ==========================================
+chroma_db/
+*.chroma/
+qdrant_data/
+qdrant_storage/
+milvus_data/
+faiss_index/
+*.sqlite3
+*.db
+.cache/
+
+# ==========================================
+# macOS / IDE
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

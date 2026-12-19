@@ -1,0 +1,8 @@
+[submodule "repos/how-agentic"]
+	path = repos/how-agentic
+	url = https://github.com/datawhalechina/how-agentic.git
+	ignore = dirty
+[submodule "repos/Hello-Agents"]
+	path = repos/Hello-Agents
+	url = https://github.com/datawhalechina/Hello-Agents.git
+	ignore = dirty

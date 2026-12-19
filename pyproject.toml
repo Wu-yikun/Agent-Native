@@ -1,0 +1,14 @@
+[project]
+name = "agent-native"
+version = "0.1.0"
+description = "From LLM Scratch (GPT-2) to Production-Grade AI Agent Harness & Architecture"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jupyterlab>=4.3.0",
+    "matplotlib>=3.9.0",
+    "openai>=1.60.0",
+    "python-dotenv>=1.0.1",
+    "tiktoken>=0.8.0",
+    "torch>=2.5.0",
+]
