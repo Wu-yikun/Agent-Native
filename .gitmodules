@@ -6,3 +6,7 @@
 	path = repos/Hello-Agents
 	url = https://github.com/datawhalechina/Hello-Agents.git
 	ignore = dirty
+[submodule "repos/ai-agent-book"]
+	path = repos/ai-agent-book
+	url = https://github.com/bojieli/ai-agent-book.git
+	ignore = dirty

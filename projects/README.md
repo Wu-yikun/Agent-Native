@@ -1,19 +1,19 @@
-# `projects` — 后端 + LBS 壁垒自研生产级 Agent 项目
+# `projects` — 自研生产级 AI Agent 架构项目
 
-本目录用于孵化结合**高并发分布式后端工程能力**与 **LBS / 空间出行领域经验**的原创旗舰开源项目，面向真实生产级约束（延迟、成本、幂等性、可恢复性与可评测性）进行架构设计。
+本目录用于孵化面向真实工程约束（上下文效率、安全隔离、状态持久化、可恢复性与量化可评测性）的自研开源 Agent 架构项目，将 **`Agent = Model + Harness`** 的系统设计原理转化为高质量生产级代码。
 
 ## 规划旗舰项目里程碑
 
-### Milestone 1: `geo-trip-harness` — 多源时空约束求解与出行规划智能体
-- **问题痛点**：通用大模型在真实出行规划中普遍存在“空间幻觉（POI 坐标/营业时间失真）”、“多交通方式接驳时间不可达”以及“动态天气/路况变更后无法局部重规划”三大顽疾。
-- **核心架构**：
-  - **标准化 LBS MCP 工具链**：封装 POI 空间检索、路径规划矩阵（驾车/公交/骑行/步行）、实时天气与日历冲突检测 MCP Server。
-  - **LLM 规划 + 确定性时空约束校验器（Verifier Harness）**：模型负责意图拆解与偏好权衡，确定性算子负责距离矩阵、时间窗（Time-Window）与折返率硬约束校验，未通过校验自动触发局部 Reflection 修正。
-  - **Prefix-Cache 友好的多轮改签上下文设计**：静态系统指令与工具 Schema 严格前缀固化，动态行程状态增量追加。
+### Milestone 1: `mini-coding-harness` — 轻量级生产向 Coding Agent & MCP Runtime
+- **核心定位**：对标《深入理解 AI Agent》Ch1-Ch5 与现代工业级 Coding Agent（Claude Code / Codex）底盘机制，从零用原生 Python 构建可演进的终端代码智能体运行时。
+- **核心架构特性**：
+  - **代码与命令行动作空间**：支持受控文件读写、行级增量 Patch 编辑、代码检索（Grep/AST）与超时受限 Shell 执行。
+  - **Prefix-Cache 友好的 Context & Skills 引擎**：严格固化系统前缀与工具定义以最大化 KV Cache 命中率，支持按需动态注入 `SKILL.md` 与长会话自动摘要压缩（Auto-Compaction）。
+  - **原生 MCP Client & Sidecar 安全护栏**：支持标准 Stdio / Streamable HTTP MCP Server 挂载，并对高危文件变更与危险命令实施规则拦截与 Human-in-the-loop (HITL) 二次确认。
 
-### Milestone 2: `durable-agent-runtime` — 带持久化状态机与轨迹评测的生产级 Agent Harness
-- **问题痛点**：长周期多步 Agent 在生产环境中面临进程重启丢失现场、高危写操作缺乏人工审批卡点、线上 Badcase 难以复现与量化回归。
-- **核心架构**：
-  - **Durable Execution & Checkpointing**：对每个 Agent Step 的输入输出与工具副作用做事件溯源持久化，支持任意节点断点恢复（Resume）与时间旅行分叉调试（Time-Travel Fork）。
-  - **Human-in-the-Loop (HITL) 审批网关**：针对高风险写工具内置挂起（Suspend）、审批回调与超时回滚机制。
-  - **Trajectory Replay & Evaluator**：内置标准化轨迹回放器、BFCL 风格工具调用准确率评估与 LLM-as-a-Judge 回归套件。
+### Milestone 2: `durable-agent-eval` — 持久化多智能体编排与轨迹评测运行时
+- **核心定位**：融合《深入理解 AI Agent》Ch7/Ch9/Ch10、《how-agentic》Ch6/Ch10 与《Hello-Agents》Ch12/Ch14，解决长周期 Agent 线上状态易失、多智能体上下文污染以及缺乏自动化防劣化评测三大工程痛点。
+- **核心架构特性**：
+  - **Durable Execution & Time-Travel Checkpointing**：对每一轮 Agent Step 输入输出与工具副作用做事件溯源持久化，支持进程崩溃断点恢复（Resume）与任意历史节点分叉重放（Fork & Replay）。
+  - **上下文隔离的多智能体任务板（Task Board）**：子智能体拥有独立上下文窗口与工具沙盒，通过结构化契约与任务板协同，避免全局上下文雪崩。
+  - **Trajectory Replay & Automated Evaluator**：内置标准化轨迹录制回放器、工具调用契约断言以及 LLM-as-a-Judge 回归评测流水线。
